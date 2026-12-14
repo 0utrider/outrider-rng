@@ -20,7 +20,10 @@ Outrider RNG provides high quality randomness with no external dependencies.
 ## Features
 
 - Cryptographically secure randomness
-- Zero configuration, dependencies, nor API keys
+- No setup, dependencies or API keys needed for the randomness
+- Covers the "Mersenne Twister" choice in Dice Configuration too
+- Roll history: each player's d20 results over tonight, 30 days or all time
+- Fate: an optional, GM-only nudge toward a blessing or a curse, off by default
 - Works on all modern browsers
 - Foundry VTT v13+, tested on v14 (older installs can stay on the v1.0.x releases)
 
@@ -50,6 +53,46 @@ CONFIG.Dice.randomUniform
 ```
 
 with a version backed by `crypto.getRandomValues` instead of Foundry's default Mersenne Twister.
+
+Fate also wraps the die roll itself, through [libWrapper](https://foundryvtt.com/packages/lib-wrapper)
+when it is installed. libWrapper is optional.
+
+## Roll history
+
+Open it from **Configure Settings → Outrider's RNG → Open Roll History**. It counts the d20s from
+chat rolls and shows the spread against a fair die, natural 20s and 1s, and streaks.
+
+- Everyone sees the public rolls. The GM can keep the window to GMs only.
+- Blind, GM and whispered rolls are kept in the GM's browser, and only the GM sees them.
+- Players can clear their own record. The GM can clear anyone's and start a new session.
+- If [Dicer](https://github.com/roileaf/dicer)'s Roll stats are on, nothing is counted twice: this
+  module stops recording.
+
+The GM can switch history off under **Open Settings**.
+
+## Fate
+
+Fate lets the GM tilt the dice a little for one player, for the good of the game. It is off until a GM
+turns it on, and only the GM can see who it applies to.
+
+Please use it with care. Players trust that the dice are honest, and the goal is a good time for
+everyone, not steering outcomes.
+
+- Each user is **Blessed**, **Off** or **Cursed**, with a strength from 0 to 100.
+- On pf2e and sf2e, a check against a DC that would go the wrong way is changed as often as the
+  strength says. The natural plus the modifier still adds up to the total shown.
+- Other dice: the lowest quarter (Blessed) or highest quarter (Cursed) is sometimes rolled once more.
+  This is much gentler.
+- Nothing is posted to chat. Dice typed in or rolled by hand are left alone.
+
+What players can and cannot see:
+
+- The settings are stored encrypted in the world. The key stays in the GM's browser.
+- Fate needs HTTPS or localhost, and an active GM. Without them, or without the key, dice roll as usual.
+- To use a second GM browser, use **Copy key** there and **Import key** here. Keep the key private.
+  If it is lost, **Reset Fate** starts over.
+- The module's code is public, so players can know the feature exists. Someone who changes their own
+  client, or who watches many rolls, could work out that something is going on.
 
 ## Outrider's Mods
 

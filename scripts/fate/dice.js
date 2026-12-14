@@ -13,14 +13,24 @@ const declined = new WeakSet(); // terms the GM did not answer for
 
 let warned = false;
 
+/** Tells this GM, once a session, that the Fate record cannot be opened in this browser. */
+function warnLocked() {
+  if (warned) return;
+  warned = true;
+  ui.notifications.warn(`${I18N}.Fate.Locked`, { localize: true });
+}
+
+/** At world load: a GM whose browser lacks the key hears of it before anyone rolls. */
+export async function checkKey() {
+  if (!game.user.isGM || !store.isSetUp()) return;
+  if ((await store.load()).status !== "ok") warnLocked();
+}
+
 /** The active GM's side: roll for one player. */
 async function decide({ userId, faces, count, check }) {
   const { status, state } = await store.load();
   if (status !== "ok") {
-    if (status !== "new" && !warned) {
-      warned = true;
-      ui.notifications.warn(`${I18N}.Fate.Locked`, { localize: true });
-    }
+    if (status !== "new") warnLocked();
     return null;
   }
   const fate = state.active ? state.players[userId] : null;

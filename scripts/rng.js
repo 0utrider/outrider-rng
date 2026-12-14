@@ -1,6 +1,6 @@
 import { DATA_ID, PACKAGE_ID } from "./constants.js";
 import { u01 } from "./core/random.js";
-import { registerFate, wrapDice } from "./fate/dice.js";
+import { checkKey, registerFate, wrapDice } from "./fate/dice.js";
 import * as fate from "./fate/store.js";
 import * as history from "./history/index.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
@@ -37,6 +37,7 @@ Hooks.once("ready", () => {
   game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate, openHistory };
   wrapDice();
   history.registerHistory();
+  checkKey();
 });
 
 // Version-gated, with self-heal: runs on install, on update, and on any reload where the pack
