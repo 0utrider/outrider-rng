@@ -47,7 +47,9 @@ export async function syncMacros() {
   const folder = await ownFolder();
   const have = copies();
   for (const source of await pack.getDocuments()) {
-    const data = { name: source.name, img: source.img, command: source.command };
+    // The pack names the module's own files by the release id; point them at this install.
+    const img = source.img?.replace(`modules/${DATA_ID}/`, `modules/${PACKAGE_ID}/`);
+    const data = { name: source.name, img, command: source.command };
     const current = have.get(source.id);
     if (!current) {
       await Macro.implementation.create({

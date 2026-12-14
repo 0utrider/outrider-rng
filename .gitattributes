@@ -1,0 +1,2 @@
+# Compendium packs are LevelDB files: a CRLF in CURRENT breaks them.
+packs/** -text
