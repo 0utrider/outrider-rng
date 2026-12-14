@@ -115,7 +115,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   #base = new Map(); // key -> what the field held when it was drawn
 
   async _prepareContext() {
-    await recoverKey();
+    await recoverKey({ now: true });
     const { status, state } = await fate.load();
     const list = sections(status);
     this.#fields = new Map(list.flatMap((s) => s.fields).map((f) => [f.key, f]));
@@ -299,8 +299,9 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onResetFate() {
+    const { status } = await fate.load();
     const ok = await DialogV2.confirm({
-      window: { title: t("Key.Reset") },
+      window: { title: t(status === "locked" ? "Key.StartOver" : "Key.Reset") },
       content: `<p>${t("Key.ResetConfirm")}</p>`,
       rejectClose: false,
     });
