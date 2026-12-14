@@ -1,20 +1,127 @@
 {
   "OMRNG": {
-    "Settings": {
+    "Fate": {
+      "Locked": "Fate settings cannot be opened in this browser. Check the Outrider's RNG settings.",
+      "Nudged": "Fate: {player}, d{faces}: {from} became {to}."
+    },
+    "Window": {
+      "Title": "Outrider's RNG",
+      "Menu": {
+        "Name": "Outrider's RNG",
+        "Label": "Open Settings",
+        "Hint": "Roll history and Fate."
+      },
+      "Search": "Search settings",
+      "Note": "Only GMs see this window. Changes apply when you save.",
+      "Tab": {
+        "general": "General",
+        "fate": "Fate"
+      },
       "historyEnabled": {
         "Name": "Keep roll history",
-        "Hint": "Count every player's d20 rolls. Stays off while Dicer's Roll stats are on."
+        "Hint": "Count every player's d20 rolls.",
+        "Dicer": "Dicer's Roll stats are on, so nothing is recorded here."
       },
       "historyVisibility": {
         "Name": "Who sees roll history",
         "Hint": "Rolls hidden from the table are only ever shown to the GM.",
         "all": "Everyone",
         "gm": "GM only"
-      }
-    },
-    "Fate": {
-      "Locked": "Fate settings cannot be opened in this browser. Check the Outrider's RNG settings.",
-      "Nudged": "Fate: {player}, d{faces}: {from} became {to}."
+      },
+      "showNudges": {
+        "Name": "Show Fate changes in history",
+        "Hint": "In this browser, roll history also lists the dice Fate changed."
+      },
+      "Intro": "Fate can quietly help the table or quietly break it. Players trust that the dice are honest, and your goal is a good time for everyone, not steering outcomes. A slight nudge for someone having a rough day can be a kind call. Keep it small, keep it rare, and never use it to punish.",
+      "active": {
+        "Name": "Fate is active",
+        "Hint": "While off, every die rolls as usual."
+      },
+      "notify": {
+        "Name": "Tell me about each change",
+        "Hint": "A notification on the GM's screen only. Players see nothing."
+      },
+      "Checks": {
+        "Title": "Checks against a DC",
+        "Hint": "A check of these kinds that would go the wrong way is changed as often as the player's strength says. A strong curse on a high modifier leaves only a few low naturals, which a sharp table may spot."
+      },
+      "check-attack": {
+        "Name": "Attack rolls",
+        "Hint": "Strikes and spell attacks against a target."
+      },
+      "check-save": {
+        "Name": "Saving throws",
+        "Hint": "Fortitude, Reflex and Will."
+      },
+      "check-skill": {
+        "Name": "Skill checks",
+        "Hint": "Including lore skills."
+      },
+      "check-perception": {
+        "Name": "Perception checks",
+        "Hint": "Checks against a DC, not initiative."
+      },
+      "check-flat": {
+        "Name": "Flat checks",
+        "Hint": "Recovery, concealment and the like. Needs at least one kind above."
+      },
+      "appliesTo": {
+        "Name": "Other dice",
+        "Hint": "Dice not covered above: the lowest quarter (blessed) or highest quarter (cursed) is sometimes rolled once more.",
+        "all": "All dice",
+        "d20": "d20 only",
+        "non-d20": "All but d20"
+      },
+      "Players": {
+        "Title": "Players"
+      },
+      "GM": "GM",
+      "Mode": {
+        "blessed": "Blessed",
+        "off": "Off",
+        "cursed": "Cursed"
+      },
+      "Effect": {
+        "off": "Rolls as usual.",
+        "dc": {
+          "blessed": "Turns about {strength}% of checks that would fail into successes.",
+          "cursed": "Turns about {strength}% of checks that would succeed into failures."
+        },
+        "rest": "Other d20s average {shift}.",
+        "universal": "d20s average {shift}."
+      },
+      "Warning": {
+        "heavy": {
+          "player": "Heavy: the table may notice.",
+          "gm": "Heavy: you will notice."
+        },
+        "extreme": {
+          "player": "Extreme: the table will likely notice.",
+          "gm": "Extreme: you will notice."
+        }
+      },
+      "Banner": {
+        "locked": "Fate settings are not on this browser. Import the key from the browser that set them up, or reset Fate. Until then every die rolls as usual.",
+        "unavailable": "Fate needs a secure connection (HTTPS or localhost). Every die rolls as usual."
+      },
+      "Key": {
+        "Copy": "Copy key",
+        "Import": "Import key",
+        "Reset": "Reset Fate",
+        "CopyConfirm": "Anyone with this key can read your Fate settings. Paste it only into another GM browser and keep it private.",
+        "Copied": "Key copied.",
+        "ImportHint": "Paste the key copied from the other browser.",
+        "Imported": "Key imported.",
+        "Wrong": "That key does not open this world's Fate settings.",
+        "ResetConfirm": "Everyone is set to Off and a new key is made. The current settings cannot be recovered."
+      },
+      "ResetField": "Reset to default",
+      "ResetAll": "Reset Defaults",
+      "ResetAllHint": "Sets every field to its default. Nothing is stored until you save.",
+      "Save": "Save",
+      "Saved": "Settings saved.",
+      "Outpost": "Outrider's Outpost",
+      "OutpostHint": "More Outrider modules"
     }
   }
 }

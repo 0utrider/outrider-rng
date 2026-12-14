@@ -20,6 +20,9 @@
   "esmodules": [
     "scripts/rng.js"
   ],
+  "styles": [
+    "styles/main.css"
+  ],
   "languages": [
     {
       "lang": "en",

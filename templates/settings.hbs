@@ -1,0 +1,91 @@
+<div class="om-rng-set-root">
+  <header class="om-rng-set-top">
+    <i class="om-rng-set-logo fa-solid fa-dice-d20"></i>
+    <input type="search" class="om-rng-set-search" value="{{query}}" placeholder="{{localize "OMRNG.Window.Search"}}" aria-label="{{localize "OMRNG.Window.Search"}}" autocomplete="off" spellcheck="false">
+    <p class="om-rng-set-note">{{localize "OMRNG.Window.Note"}}</p>
+  </header>
+  <div class="om-rng-set-body">
+    <nav class="om-rng-set-nav">
+      {{#each tabs}}
+      <button type="button" class="om-rng-set-tab {{#if active}}active{{/if}}" data-action="pickTab" data-tab="{{id}}"><i class="{{icon}}"></i> {{label}}</button>
+      {{/each}}
+    </nav>
+    <div class="om-rng-set-panels">
+      {{#each tabs}}
+      <section class="om-rng-set-panel {{#if active}}active{{/if}}" data-panel="{{id}}">
+        <header class="om-rng-set-panel-head"><h3>{{label}}</h3></header>
+        {{#if isFate}}
+        <p class="om-rng-set-intro">{{localize "OMRNG.Window.Intro"}}</p>
+        {{/if}}
+        {{#if banner}}
+        <div class="om-rng-banner" role="alert">
+          <p>{{banner}}</p>
+          {{#if locked}}
+          <button type="button" data-action="importKey"><i class="fa-solid fa-key"></i> {{localize "OMRNG.Window.Key.Import"}}</button>
+          <button type="button" data-action="resetFate"><i class="fa-solid fa-trash"></i> {{localize "OMRNG.Window.Key.Reset"}}</button>
+          {{/if}}
+        </div>
+        {{/if}}
+        {{#each groups}}
+        <div class="om-rng-set-group">
+          {{#if title}}<h4>{{title}}</h4>{{/if}}
+          {{#if hint}}<p class="om-rng-set-panel-note">{{hint}}</p>{{/if}}
+          {{#each rows}}
+          <div class="om-rng-set-row {{#if isPlayer}}om-rng-player{{/if}}" data-row="{{key}}">
+            <div class="om-rng-set-text">
+              <strong>{{#if color}}<span class="om-rng-dot" style="background: {{color}}"></span>{{/if}}{{label}}{{#if tag}} <span class="om-rng-tag">{{tag}}</span>{{/if}}</strong>
+              {{#if hint}}<p>{{hint}}</p>{{/if}}
+              {{#if note}}<p class="om-rng-warning">{{note}}</p>{{/if}}
+              {{#if isPlayer}}
+              <p class="om-rng-effect"></p>
+              <p class="om-rng-warning" hidden></p>
+              {{/if}}
+            </div>
+            <div class="om-rng-set-controls">
+              {{#if isSwitch}}
+              <label class="om-rng-toggle"><input type="checkbox" name="{{key}}" aria-label="{{label}}" {{#if checked}}checked{{/if}}><span class="om-rng-slider"></span></label>
+              {{/if}}
+              {{#if options}}
+              <select name="{{key}}" aria-label="{{label}}">
+                {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select>
+              {{/if}}
+              {{#if isPlayer}}
+              <div class="om-rng-segment" role="radiogroup" aria-label="{{label}}">
+                {{#each modes}}
+                <label><input type="radio" name="{{../key}}.mode" value="{{value}}" {{#if checked}}checked{{/if}}><span>{{label}}</span></label>
+                {{/each}}
+              </div>
+              <div class="om-rng-strength">
+                <input type="range" name="{{key}}.strength" min="0" max="100" step="5" value="{{strength}}" aria-label="{{label}}">
+                <output></output>
+                <div class="om-rng-meter"><span></span></div>
+              </div>
+              {{/if}}
+              <button type="button" class="om-rng-set-reset-field" data-action="reset" data-key="{{key}}" data-tooltip="OMRNG.Window.ResetField" aria-label="{{localize "OMRNG.Window.ResetField"}}"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+        {{/each}}
+        {{#if keys}}
+        <div class="om-rng-keys">
+          <button type="button" data-action="copyKey"><i class="fa-solid fa-copy"></i> {{localize "OMRNG.Window.Key.Copy"}}</button>
+          <button type="button" data-action="importKey"><i class="fa-solid fa-key"></i> {{localize "OMRNG.Window.Key.Import"}}</button>
+          <button type="button" data-action="resetFate"><i class="fa-solid fa-trash"></i> {{localize "OMRNG.Window.Key.Reset"}}</button>
+        </div>
+        {{/if}}
+      </section>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="om-rng-set-footer">
+    <div>
+      <button type="button" class="om-rng-set-link" data-action="openOutpost" data-tooltip="OMRNG.Window.OutpostHint">{{localize "OMRNG.Window.Outpost"}}</button>
+    </div>
+    <div class="om-rng-set-actions">
+      <button type="button" data-action="resetAll" data-tooltip="OMRNG.Window.ResetAllHint"><i class="fa-solid fa-arrow-rotate-left"></i> {{localize "OMRNG.Window.ResetAll"}}</button>
+      <button type="submit" class="bright"><i class="fa-solid fa-floppy-disk"></i> {{localize "OMRNG.Window.Save"}}</button>
+    </div>
+  </footer>
+</div>
