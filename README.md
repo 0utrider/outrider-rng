@@ -59,7 +59,8 @@ when it is installed. libWrapper is optional.
 
 ## Roll history
 
-Open it from **Configure Settings → Outrider's RNG → Open Roll History**. It counts the d20s from
+Open it from **Configure Settings → Outrider's RNG → Open Roll History**, or with the
+**RNG Roll History** macro. It counts the d20s from
 chat rolls and shows the spread against a fair die, natural 20s and 1s, and streaks.
 
 - Players see only their own history. The GM sees everyone's, and can keep the window to GMs only.
@@ -99,6 +100,9 @@ What players can and cannot see:
 
 The macro pack joins the shared, brand-violet **Outrider's Mods** compendium folder alongside
 every other installed Outrider module, once the active GM's client syncs on install or update.
+
+The macros are also copied into the world, under **Outrider's Mods / RNG** in the Macros tab, with
+Observer permission for players.
 
 ## Credits
 

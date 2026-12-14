@@ -5,6 +5,7 @@ import { recoverKey } from "./fate/handover.js";
 import * as fate from "./fate/store.js";
 import * as history from "./history/index.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
+import { macrosNeedSync, syncMacros } from "./macros.js";
 import { registerSettings } from "./settings.js";
 import { openHistory } from "./ui/history-window.js";
 import { remindGM } from "./ui/reminder.js";
@@ -26,9 +27,10 @@ Hooks.once("init", () => {
   registerFate();
 });
 
-/** Compendium Packs tab: pack goes directly in "Outrider's Mods", no per-module folder. */
+/** The pack goes directly in "Outrider's Mods", the macros in "Outrider's Mods / RNG". */
 async function syncWorldContent() {
   await syncModulePacks(PACKAGE_ID, { folderNames: ["RNG", "Outrider's RNG"] });
+  await syncMacros();
 }
 
 Hooks.once("ready", () => {
@@ -48,12 +50,12 @@ Hooks.once("ready", () => {
 });
 
 // Version-gated, with self-heal: runs on install, on update, and on any reload where the pack
-// has lost its folder (e.g. the GM deleted "Outrider's Mods"). Active GM only.
+// or a macro has lost its folder (e.g. the GM deleted "Outrider's Mods"). Active GM only.
 Hooks.once("ready", async () => {
   if (standDown() || !supported() || !game.users.activeGM?.isSelf) return;
   const version = game.modules.get(PACKAGE_ID).version;
   const updated = game.settings.get(DATA_ID, "syncedVersion") !== version;
-  if (!updated && !packsNeedPlacement(PACKAGE_ID)) return;
+  if (!updated && !packsNeedPlacement(PACKAGE_ID) && !macrosNeedSync()) return;
   try {
     await syncWorldContent();
     await game.settings.set(DATA_ID, "syncedVersion", version);

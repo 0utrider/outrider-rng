@@ -3,14 +3,16 @@
  * client, nudged or not, so the answers give nothing away. No GM, no key or no answer: the die rolls
  * as usual. Nothing about a nudge is written to the world.
  */
-import { I18N, PACKAGE_ID, QUERY, QUERY_TIMEOUT } from "../constants.js";
+import { I18N, PACKAGE_ID, QUERY, QUERY_TIMEOUT, QUERY_USED } from "../constants.js";
 import { recoverKey, registerHandover } from "./handover.js";
 import { rollDice } from "./nudge.js";
 import * as store from "./store.js";
+import { createTickets } from "./tickets.js";
 
 const pending = new Set(); // check contexts of pf2e rolls under way
 const queues = new WeakMap(); // term -> values still to hand out
 const declined = new WeakSet(); // terms the GM did not answer for
+const tickets = createTickets();
 
 let warned = false;
 
@@ -28,7 +30,7 @@ export async function checkKey() {
   if ((await store.load()).status !== "ok") warnLocked();
 }
 
-/** The active GM's side: roll for one player. */
+/** The active GM's side: roll for one player. `record` logs what changed, once the dice are used. */
 async function decide({ userId, faces, count, check }) {
   let { status, state } = await store.load();
   if (status === "locked" && (await recoverKey())) ({ status, state } = await store.load());
@@ -40,23 +42,22 @@ async function decide({ userId, faces, count, check }) {
   const { values, nudge } = rollDice({
     faces, count, check, fate, checkTypes: state.checkTypes, appliesTo: state.appliesTo,
   });
-  if (nudge) {
-    const entry = {
+  const record = () => {
+    if (!nudge) return;
+    store.logNudge({
       ts: Date.now(), userId, faces, type: check?.type ?? null, mode: fate.mode, strength: fate.strength, ...nudge,
-    };
-    store.logNudge(entry);
-    if (state.notify) {
-      // Only the dice that changed: a pool can be a hundred long.
-      const changed = nudge.from.map((v, i) => i).filter((i) => nudge.from[i] !== nudge.to[i]);
-      ui.notifications.info(`${I18N}.Fate.Nudged`, {
-        format: {
-          player: game.users.get(userId)?.name ?? "?", faces,
-          from: changed.map((i) => nudge.from[i]).join(", "), to: changed.map((i) => nudge.to[i]).join(", "),
-        },
-      });
-    }
-  }
-  return values;
+    });
+    if (!state.notify) return;
+    // Only the dice that changed: a pool can be a hundred long.
+    const changed = nudge.from.map((v, i) => i).filter((i) => nudge.from[i] !== nudge.to[i]);
+    ui.notifications.info(`${I18N}.Fate.Nudged`, {
+      format: {
+        player: game.users.get(userId)?.name ?? "?", faces,
+        from: changed.map((i) => nudge.from[i]).join(", "), to: changed.map((i) => nudge.to[i]).join(", "),
+      },
+    });
+  };
+  return { values, record };
 }
 
 /** The server names the asking user; nothing in the request is trusted for that. */
@@ -64,14 +65,33 @@ async function onQuery(data, { user } = {}) {
   if (!game.users.activeGM?.isSelf) return null;
   const { faces, count, check } = data ?? {};
   if (!user || !Number.isInteger(faces) || faces < 2 || !(count >= 1 && count <= 100)) return null;
-  return decide({ userId: user.id, faces, count, check });
+  const answer = await decide({ userId: user.id, faces, count, check });
+  if (!answer) return null;
+  // Every answer carries a ticket, changed or not.
+  const ticket = foundry.utils.randomID();
+  tickets.hold(ticket, user.id, answer.record);
+  return { values: answer.values, ticket };
 }
 
+function onUsed({ ticket } = {}, { user } = {}) {
+  return !!user && tickets.use(ticket, user.id);
+}
+
+/** The values to use, or null to leave the dice as they fell. */
 async function ask(request) {
   const gm = game.users.activeGM;
   if (!gm) return null;
   try {
-    return gm.isSelf ? await decide({ ...request, userId: game.user.id }) : await gm.query(QUERY, request, { timeout: QUERY_TIMEOUT });
+    if (gm.isSelf) {
+      const answer = await decide({ ...request, userId: game.user.id });
+      answer?.record();
+      return answer?.values ?? null;
+    }
+    const reply = await gm.query(QUERY, request, { timeout: QUERY_TIMEOUT });
+    if (!reply) return null;
+    // Not waited for: the roll need not stand still for the GM's log.
+    gm.query(QUERY_USED, { ticket: reply.ticket }, { timeout: QUERY_TIMEOUT * 4 }).catch(() => {});
+    return reply.values;
   } catch {
     return null;
   }
@@ -156,6 +176,7 @@ function wrap(owner, name, path, handler) {
 
 export function registerFate() {
   CONFIG.queries[QUERY] = onQuery;
+  CONFIG.queries[QUERY_USED] = onUsed;
   registerHandover();
 }
 
