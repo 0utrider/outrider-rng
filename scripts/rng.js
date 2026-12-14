@@ -1,37 +1,54 @@
+import { DATA_ID, PACKAGE_ID } from "./constants.js";
+import { u01 } from "./core/random.js";
+import { registerFate, wrapDice } from "./fate/dice.js";
+import * as fate from "./fate/store.js";
+import * as history from "./history/index.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
+import { registerSettings } from "./settings.js";
 
-const MODULE_ID = "outrider-rng";
+/** The dev build stays out of the way while the stable module is on. */
+const standDown = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
 
 Hooks.once("init", () => {
+  if (standDown()) return;
   console.log("Outrider's RNG | Replace Foundry's RNG with crypto.getRandomValues");
 
-  CONFIG.Dice.randomUniform = () => {
-    const array = new Uint32Array(1);
-    crypto.getRandomValues(array);
-    return array[0] / 2**32;
-  };
+  CONFIG.Dice.randomUniform = u01;
 
-  game.settings.register(MODULE_ID, "syncedVersion", { scope: "world", config: false, type: String, default: "" });
+  // Choosing "Mersenne Twister" in Dice Configuration calls it directly, past randomUniform.
+  const mersenne = CONFIG.Dice.fulfillment?.methods?.mersenne;
+  if (mersenne) mersenne.handler = (term) => term.randomFace();
+
+  registerSettings();
+  registerFate();
 });
 
 /** Compendium Packs tab: pack goes directly in "Outrider's Mods", no per-module folder. */
 async function syncWorldContent() {
-  await syncModulePacks(MODULE_ID, { folderNames: ["RNG", "Outrider's RNG"] });
+  await syncModulePacks(PACKAGE_ID, { folderNames: ["RNG", "Outrider's RNG"] });
 }
+
+Hooks.once("ready", () => {
+  if (standDown()) {
+    ui.notifications.error(`${PACKAGE_ID} is not loaded while ${DATA_ID} is active. Disable one of them.`, { permanent: true });
+    return;
+  }
+  game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate };
+  wrapDice();
+  history.registerHistory();
+});
 
 // Version-gated, with self-heal: runs on install, on update, and on any reload where the pack
 // has lost its folder (e.g. the GM deleted "Outrider's Mods"). Active GM only.
 Hooks.once("ready", async () => {
-  if (!supported()) return;
-  game.modules.get(MODULE_ID).api = { syncWorldContent };
-  if (!game.users.activeGM?.isSelf) return;
-  const version = game.modules.get(MODULE_ID).version;
-  const updated = game.settings.get(MODULE_ID, "syncedVersion") !== version;
-  if (!updated && !packsNeedPlacement(MODULE_ID)) return;
+  if (standDown() || !supported() || !game.users.activeGM?.isSelf) return;
+  const version = game.modules.get(PACKAGE_ID).version;
+  const updated = game.settings.get(DATA_ID, "syncedVersion") !== version;
+  if (!updated && !packsNeedPlacement(PACKAGE_ID)) return;
   try {
     await syncWorldContent();
-    await game.settings.set(MODULE_ID, "syncedVersion", version);
+    await game.settings.set(DATA_ID, "syncedVersion", version);
   } catch (err) {
-    console.warn(`${MODULE_ID} | World content sync failed`, err);
+    console.warn(`${PACKAGE_ID} | World content sync failed`, err);
   }
 });

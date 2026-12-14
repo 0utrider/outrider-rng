@@ -1,0 +1,20 @@
+{
+  "OMRNG": {
+    "Settings": {
+      "historyEnabled": {
+        "Name": "Keep roll history",
+        "Hint": "Count every player's d20 rolls. Stays off while Dicer's Roll stats are on."
+      },
+      "historyVisibility": {
+        "Name": "Who sees roll history",
+        "Hint": "Rolls hidden from the table are only ever shown to the GM.",
+        "all": "Everyone",
+        "gm": "GM only"
+      }
+    },
+    "Fate": {
+      "Locked": "Fate settings cannot be opened in this browser. Check the Outrider's RNG settings.",
+      "Nudged": "Fate: {player}, d{faces}: {from} became {to}."
+    }
+  }
+}

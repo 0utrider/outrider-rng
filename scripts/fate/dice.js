@@ -1,0 +1,157 @@
+/**
+ * Fate in Foundry. Once a GM has set Fate up, every die a player rolls is asked of the active GM's
+ * client, nudged or not, so the answers give nothing away. No GM, no key or no answer: the die rolls
+ * as usual. Nothing about a nudge is written to the world.
+ */
+import { I18N, PACKAGE_ID, QUERY, QUERY_TIMEOUT } from "../constants.js";
+import { rollDice } from "./nudge.js";
+import * as store from "./store.js";
+
+const pending = new Set(); // check contexts of pf2e rolls under way
+const queues = new WeakMap(); // term -> values still to hand out
+const declined = new WeakSet(); // terms the GM did not answer for
+
+let warned = false;
+
+/** The active GM's side: roll for one player. */
+async function decide({ userId, faces, count, check }) {
+  const { status, state } = await store.load();
+  if (status !== "ok") {
+    if (status !== "new" && !warned) {
+      warned = true;
+      ui.notifications.warn(`${I18N}.Fate.Locked`, { localize: true });
+    }
+    return null;
+  }
+  const fate = state.active ? state.players[userId] : null;
+  const { values, nudge } = rollDice({
+    faces, count, check, fate, checkTypes: state.checkTypes, appliesTo: state.appliesTo,
+  });
+  if (nudge) {
+    const entry = {
+      ts: Date.now(), userId, faces, type: check?.type ?? null, mode: fate.mode, strength: fate.strength, ...nudge,
+    };
+    store.logNudge(entry);
+    if (state.notify) {
+      ui.notifications.info(`${I18N}.Fate.Nudged`, {
+        format: {
+          player: game.users.get(userId)?.name ?? "?", faces,
+          from: nudge.from.join(", "), to: nudge.to.join(", "),
+        },
+      });
+    }
+  }
+  return values;
+}
+
+async function onQuery(data) {
+  if (!game.users.activeGM?.isSelf) return null;
+  const { userId, faces, count, check } = data ?? {};
+  if (!game.users.get(userId) || !Number.isInteger(faces) || faces < 2 || !(count >= 1 && count <= 100)) return null;
+  return decide({ userId, faces, count, check });
+}
+
+async function ask(request) {
+  const gm = game.users.activeGM;
+  if (!gm) return null;
+  try {
+    return gm.isSelf ? await decide(request) : await gm.query(QUERY, request, { timeout: QUERY_TIMEOUT });
+  } catch {
+    return null;
+  }
+}
+
+/** Degree adjustments as {outcome: amount}. The system passes a list at roll time, a record on rerolls. */
+function adjustmentsOf(context) {
+  const list = context.dosAdjustments;
+  if (!list) return {};
+  const options = new Set(context.options ?? []);
+  const records = Array.isArray(list)
+    ? list.filter((a) => a.predicate?.test(new Set(a.options ?? options)) ?? true).map((a) => a.adjustments)
+    : [list];
+  const out = {};
+  for (const record of records)
+    for (const [outcome, data] of Object.entries(record ?? {})) if (data?.amount) out[outcome] = data.amount;
+  return out;
+}
+
+/** DC and modifier of the pf2e check this term belongs to, if it is one. */
+function checkOf(term) {
+  const options = term._root?.options;
+  if (term.faces !== 20 || term._root?.constructor?.name !== "CheckRoll") return null;
+  for (const context of pending) {
+    if (context.type !== options.type || context.identifier !== options.identifier) continue;
+    if (typeof context.dc?.value !== "number") return null;
+    return {
+      type: options.type,
+      dc: context.dc.value,
+      modifier: options.totalModifier ?? 0,
+      keep: term.modifiers.includes("kh") ? "kh" : term.modifiers.includes("kl") ? "kl" : null,
+      adjustments: adjustmentsOf(context),
+    };
+  }
+  return null;
+}
+
+/** Dice a player types in or rolls by hand are left alone. */
+function manual(faces) {
+  const method = game.settings.get("core", "diceConfiguration")?.[`d${faces}`];
+  return !!method && method !== "mersenne";
+}
+
+async function onRoll(real, options = {}) {
+  const result = await real(options);
+  if (options.minimize || options.maximize || !Number.isInteger(result?.result)) return result;
+  if (!(this instanceof foundry.dice.terms.Die) || !store.isSetUp() || manual(this.faces)) return result;
+  if (declined.has(this)) return result;
+
+  let queue = queues.get(this);
+  if (!queue?.length) {
+    const extra = options.reroll || options.explode;
+    const count = extra ? 1 : Math.max(1, Math.abs(this.number) - this.results.length + 1);
+    queue = await ask({ userId: game.user.id, faces: this.faces, count: Math.min(100, count), check: checkOf(this) });
+    if (!queue) {
+      declined.add(this);
+      return result;
+    }
+    queues.set(this, queue);
+  }
+  result.result = queue.shift();
+  return result;
+}
+
+async function during(context, run) {
+  pending.add(context);
+  try {
+    return await run();
+  } finally {
+    pending.delete(context);
+  }
+}
+
+/** Wraps a method, through libWrapper when it is there. `handler` gets the original first. */
+function wrap(owner, name, path, handler) {
+  if (globalThis.libWrapper) return libWrapper.register(PACKAGE_ID, path, handler, "WRAPPER");
+  const original = owner[name];
+  owner[name] = function (...args) {
+    return handler.call(this, original.bind(this), ...args);
+  };
+}
+
+export function registerFate() {
+  CONFIG.queries[QUERY] = onQuery;
+}
+
+export function wrapDice() {
+  wrap(foundry.dice.terms.DiceTerm.prototype, "roll", "foundry.dice.terms.DiceTerm.prototype.roll", onRoll);
+
+  const Check = game.pf2e?.Check;
+  if (!Check) return;
+  wrap(Check, "roll", "game.pf2e.Check.roll", function (real, check, context = {}, ...rest) {
+    return during(context, () => real(check, context, ...rest));
+  });
+  wrap(Check, "rerollFromMessage", "game.pf2e.Check.rerollFromMessage", function (real, message, ...rest) {
+    const context = message?.flags?.[game.system.id]?.context ?? {};
+    return during(context, () => real(message, ...rest));
+  });
+}
