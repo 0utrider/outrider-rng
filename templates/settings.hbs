@@ -1,6 +1,6 @@
 <div class="om-rng-set-root">
   <header class="om-rng-set-top">
-    <i class="om-rng-set-logo fa-solid fa-dice-d20"></i>
+    <img class="om-rng-set-logo" src="{{icon}}" alt="">
     <input type="search" class="om-rng-set-search" value="{{query}}" placeholder="{{localize "OMRNG.Window.Search"}}" aria-label="{{localize "OMRNG.Window.Search"}}" autocomplete="off" spellcheck="false">
     <p class="om-rng-set-note">{{localize "OMRNG.Window.Note"}}</p>
   </header>
@@ -77,8 +77,9 @@
     </div>
   </div>
   <footer class="om-rng-set-footer">
-    <div>
-      <button type="button" class="om-rng-set-link" data-action="openOutpost" data-tooltip="OMRNG.Window.OutpostHint">{{localize "OMRNG.Window.Outpost"}}</button>
+    <div class="om-rng-set-links">
+      <button type="button" class="om-rng-set-link" data-action="openOutpost" data-tooltip="OMRNG.Window.OutpostHint"><img src="{{outpostIcon}}" alt=""> {{localize "OMRNG.Window.Outpost"}}</button>
+      <button type="button" class="om-rng-set-link" data-action="openHistory" data-tooltip="OMRNG.Window.HistoryHint"><i class="fa-solid fa-chart-column"></i> {{localize "OMRNG.History.Title"}}</button>
     </div>
     <div class="om-rng-set-actions">
       <button type="button" data-action="resetAll" data-tooltip="OMRNG.Window.ResetAllHint"><i class="fa-solid fa-arrow-rotate-left"></i> {{localize "OMRNG.Window.ResetAll"}}</button>

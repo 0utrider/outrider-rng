@@ -24,8 +24,8 @@
       },
       "historyVisibility": {
         "Name": "Who sees roll history",
-        "Hint": "Rolls hidden from the table are only ever shown to the GM.",
-        "all": "Everyone",
+        "Hint": "The GM always sees everyone's. Rolls hidden from the table are only ever shown to the GM.",
+        "all": "Players see their own",
         "gm": "GM only"
       },
       "showNudges": {
@@ -116,6 +116,7 @@
       "Saved": "Settings saved.",
       "Outpost": "Outrider's Outpost",
       "OutpostHint": "More Outrider modules",
+      "HistoryHint": "Open the roll history window",
       "remind": {
         "Name": "Remind me about non-default settings",
         "Hint": "In this browser, a short notice on your first visit in a day."
@@ -178,7 +179,7 @@
       "Menu": {
         "Name": "Roll history",
         "Label": "Open Roll History",
-        "Hint": "Everyone's d20 luck: tonight, the last 30 days or all time."
+        "Hint": "d20 luck: tonight, the last 30 days or all time."
       },
       "Nudges": {
         "Title": "Fate changes",

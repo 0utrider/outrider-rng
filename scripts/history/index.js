@@ -27,11 +27,11 @@ export function status() {
   return canView() ? "ok" : "hidden";
 }
 
-/** Rows for "session", "month" or "all". `blind` adds the rolls only this GM saw. */
+/** Rows for "session", "month" or "all": a GM's cover everyone, a player's only their own. `blind` adds the rolls only this GM saw. */
 export function rows(scope, { blind = false } = {}) {
   if (!canView()) return [];
   const now = Date.now();
-  return statRows(game.users, scope, {
+  return statRows(game.user.isGM ? game.users : [game.user], scope, {
     now,
     from: sessionFrom(now, get("historySession")),
     flagScope: DATA_ID,

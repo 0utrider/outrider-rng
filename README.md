@@ -62,7 +62,7 @@ when it is installed. libWrapper is optional.
 Open it from **Configure Settings → Outrider's RNG → Open Roll History**. It counts the d20s from
 chat rolls and shows the spread against a fair die, natural 20s and 1s, and streaks.
 
-- Everyone sees the public rolls. The GM can keep the window to GMs only.
+- Players see only their own history. The GM sees everyone's, and can keep the window to GMs only.
 - Blind, GM and whispered rolls are kept in the GM's browser, and only the GM sees them.
 - Players can clear their own record. The GM can clear anyone's and start a new session.
 - If [Dicer](https://github.com/roileaf/dicer)'s Roll stats are on, nothing is counted twice: this

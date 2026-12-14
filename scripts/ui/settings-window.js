@@ -9,6 +9,7 @@ import { recoverKey } from "../fate/handover.js";
 import * as fate from "../fate/store.js";
 import { dicerCounting } from "../history/index.js";
 import { d20Shift, warningOf } from "./effect.js";
+import { openHistory } from "./history-window.js";
 
 const { ApplicationV2, DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -102,6 +103,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       resetAll: SettingsWindow.#onResetAll,
       resetFate: SettingsWindow.#onResetFate,
       openOutpost: SettingsWindow.#onOpenOutpost,
+      openHistory: () => openHistory(),
     },
   };
 
@@ -146,6 +148,8 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return {
       query: this.#query,
+      icon: `modules/${PACKAGE_ID}/assets/outrider-rng.webp`,
+      outpostIcon: `modules/${PACKAGE_ID}/assets/outpost-128.webp`,
       tabs: list.map((s) => {
         const isFate = s.id === "fate";
         const rows = (filter) => s.fields.filter(filter).map(row);
