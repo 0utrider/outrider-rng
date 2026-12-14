@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkEnabled, degreeOf, rollDice } from "../../scripts/fate/nudge.js";
-import { addToLog, cleanState, LOG_KEEP } from "../../scripts/fate/state.js";
+import { addToLog, cleanState, LOG_KEEP, REMIND_AFTER, shouldRemind } from "../../scripts/fate/state.js";
 import { newKey, open, seal } from "../../scripts/fate/vault.js";
 
 const types = cleanState({}).checkTypes;
@@ -70,4 +70,14 @@ test("vault opens with its own key only", async () => {
   assert.deepEqual(await open(blob, key), { a: 1 });
   await assert.rejects(open(blob, newKey()));
   assert.notEqual((await seal({ a: 1 }, key)).data, blob.data);
+});
+
+test("the reminder needs nudges in force and a day away", () => {
+  const now = 10 * REMIND_AFTER;
+  const state = cleanState({ active: true, players: { a: { mode: "cursed", strength: 5 } } });
+  assert.equal(shouldRemind(state, undefined, now), true);
+  assert.equal(shouldRemind(state, now - REMIND_AFTER, now), true);
+  assert.equal(shouldRemind(state, now - 1000, now), false);
+  assert.equal(shouldRemind({ ...state, active: false }, undefined, now), false);
+  assert.equal(shouldRemind(cleanState({ active: true, players: { a: { mode: "off" } } }), undefined, now), false);
 });

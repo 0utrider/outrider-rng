@@ -1,10 +1,11 @@
 /**
  * The settings window, GM only, laid out like the other Outrider modules: search, a tab for each
  * section, nothing stored until Save, changed fields marked, a reset on every field and Reset
- * Defaults for the form. The key buttons act at once.
+ * Defaults for the form. The Fate reset buttons act at once.
  */
 import { DATA_ID, I18N, PACKAGE_ID } from "../constants.js";
 import { APPLIES_TO, MODES, defaultState, playerFate } from "../fate/state.js";
+import { recoverKey } from "../fate/handover.js";
 import * as fate from "../fate/store.js";
 import { dicerCounting } from "../history/index.js";
 import { d20Shift, warningOf } from "./effect.js";
@@ -67,6 +68,7 @@ function sections(status) {
         setting("historyEnabled"),
         setting("historyVisibility", { choices: ["all", "gm"] }),
         setting("showNudges"),
+        setting("remind"),
       ],
     },
     {
@@ -98,8 +100,6 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       pickTab: SettingsWindow.#onTab,
       reset: SettingsWindow.#onReset,
       resetAll: SettingsWindow.#onResetAll,
-      copyKey: SettingsWindow.#onCopyKey,
-      importKey: SettingsWindow.#onImportKey,
       resetFate: SettingsWindow.#onResetFate,
       openOutpost: SettingsWindow.#onOpenOutpost,
     },
@@ -115,6 +115,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   #base = new Map(); // key -> what the field held when it was drawn
 
   async _prepareContext() {
+    await recoverKey();
     const { status, state } = await fate.load();
     const list = sections(status);
     this.#fields = new Map(list.flatMap((s) => s.fields).map((f) => [f.key, f]));
@@ -155,7 +156,8 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
           active: s.id === this.#tab,
           isFate,
           banner: isFate && !["ok", "new"].includes(status) ? t(`Banner.${status}`) : "",
-          locked: status === "locked",
+          // Starting over wipes the record, so only a full GM is offered it.
+          locked: status === "locked" && game.user.role === CONST.USER_ROLES.GAMEMASTER,
           keys: isFate && status === "ok",
           groups: [
             { rows: rows((f) => !f.group && !f.user) },
@@ -294,31 +296,6 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onResetAll() {
     for (const f of this.#fields.values()) this.#write(f, f.fallback());
     this.#refresh();
-  }
-
-  static async #onCopyKey() {
-    const ok = await DialogV2.confirm({
-      window: { title: t("Key.Copy") },
-      content: `<p>${t("Key.CopyConfirm")}</p>`,
-      rejectClose: false,
-    });
-    const key = ok ? fate.exportKey() : null;
-    if (!key) return;
-    await game.clipboard.copyPlainText(key);
-    ui.notifications.info(t("Key.Copied"));
-  }
-
-  static async #onImportKey() {
-    const text = await DialogV2.prompt({
-      window: { title: t("Key.Import") },
-      content: `<p>${t("Key.ImportHint")}</p><input type="password" name="key" autocomplete="off" autofocus>`,
-      ok: { callback: (_event, button) => button.form.elements.key.value },
-      rejectClose: false,
-    });
-    if (!text) return;
-    if (!(await fate.importKey(text))) return ui.notifications.error(t("Key.Wrong"));
-    ui.notifications.info(t("Key.Imported"));
-    await this.render();
   }
 
   static async #onResetFate() {

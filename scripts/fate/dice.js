@@ -4,6 +4,7 @@
  * as usual. Nothing about a nudge is written to the world.
  */
 import { I18N, PACKAGE_ID, QUERY, QUERY_TIMEOUT } from "../constants.js";
+import { recoverKey, registerHandover } from "./handover.js";
 import { rollDice } from "./nudge.js";
 import * as store from "./store.js";
 
@@ -23,12 +24,14 @@ function warnLocked() {
 /** At world load: a GM whose browser lacks the key hears of it before anyone rolls. */
 export async function checkKey() {
   if (!game.user.isGM || !store.isSetUp()) return;
+  await recoverKey();
   if ((await store.load()).status !== "ok") warnLocked();
 }
 
 /** The active GM's side: roll for one player. */
 async function decide({ userId, faces, count, check }) {
-  const { status, state } = await store.load();
+  let { status, state } = await store.load();
+  if (status === "locked" && (await recoverKey())) ({ status, state } = await store.load());
   if (status !== "ok") {
     if (status !== "new") warnLocked();
     return null;
@@ -153,6 +156,7 @@ function wrap(owner, name, path, handler) {
 
 export function registerFate() {
   CONFIG.queries[QUERY] = onQuery;
+  registerHandover();
 }
 
 export function wrapDice() {

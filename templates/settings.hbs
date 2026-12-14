@@ -21,8 +21,7 @@
         <div class="om-rng-banner" role="alert">
           <p>{{banner}}</p>
           {{#if locked}}
-          <button type="button" data-action="importKey"><i class="fa-solid fa-key"></i> {{localize "OMRNG.Window.Key.Import"}}</button>
-          <button type="button" data-action="resetFate"><i class="fa-solid fa-trash"></i> {{localize "OMRNG.Window.Key.Reset"}}</button>
+          <button type="button" data-action="resetFate"><i class="fa-solid fa-trash"></i> {{localize "OMRNG.Window.Key.StartOver"}}</button>
           {{/if}}
         </div>
         {{/if}}
@@ -70,8 +69,6 @@
         {{/each}}
         {{#if keys}}
         <div class="om-rng-keys">
-          <button type="button" data-action="copyKey"><i class="fa-solid fa-copy"></i> {{localize "OMRNG.Window.Key.Copy"}}</button>
-          <button type="button" data-action="importKey"><i class="fa-solid fa-key"></i> {{localize "OMRNG.Window.Key.Import"}}</button>
           <button type="button" data-action="resetFate"><i class="fa-solid fa-trash"></i> {{localize "OMRNG.Window.Key.Reset"}}</button>
         </div>
         {{/if}}

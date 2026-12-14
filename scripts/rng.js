@@ -1,11 +1,13 @@
 import { DATA_ID, PACKAGE_ID } from "./constants.js";
 import { u01 } from "./core/random.js";
 import { checkKey, registerFate, wrapDice } from "./fate/dice.js";
+import { recoverKey } from "./fate/handover.js";
 import * as fate from "./fate/store.js";
 import * as history from "./history/index.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
 import { registerSettings } from "./settings.js";
 import { openHistory } from "./ui/history-window.js";
+import { remindGM } from "./ui/reminder.js";
 
 /** The dev build stays out of the way while the stable module is on. */
 const standDown = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
@@ -37,7 +39,12 @@ Hooks.once("ready", () => {
   game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate, openHistory };
   wrapDice();
   history.registerHistory();
-  checkKey();
+  checkKey().then(remindGM);
+
+  // Another GM may arrive with the key. Give their world a moment to load.
+  Hooks.on("userConnected", (user, connected) => {
+    if (connected && user.isGM && !user.isSelf) setTimeout(() => recoverKey({ now: true }), 10_000);
+  });
 });
 
 // Version-gated, with self-heal: runs on install, on update, and on any reload where the pack

@@ -10,6 +10,8 @@ const SETTINGS = {
   historySession: { scope: "world", type: Number, default: 0 },
   historyHidden: { scope: "client", type: Object, default: {} },
   showNudges: { scope: "client", type: Boolean, default: false },
+  remind: { scope: "client", type: Boolean, default: true },
+  lastSeen: { scope: "client", type: Object, default: {} },
   // Fate. Neutral names: players can list world setting keys.
   vault: { scope: "world", type: Object, default: {} },
   keys: { scope: "client", type: Object, default: {} },

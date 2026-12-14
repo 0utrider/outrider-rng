@@ -87,9 +87,11 @@ everyone, not steering outcomes.
 
 What players can and cannot see:
 
-- The settings are stored encrypted in the world. The key stays in the GM's browser.
+- The settings are stored encrypted in the world. The key stays in Gamemaster browsers.
 - Fate needs HTTPS or localhost, and an active GM. Without them, or without the key, dice roll as usual.
-- To use a second GM browser, use **Copy key** there and **Import key** here. Keep the key private.
+- A second Gamemaster's browser gets the key by itself while one that has it is connected. If none has it,
+  **Start over** makes a new key and turns everyone off.
+- When nudges are still set and you have been away for a day, the GM gets a short notice. It can be turned off.
   If it is lost, **Reset Fate** starts over.
 - The module's code is public, so players can know the feature exists. Someone who changes their own
   client, or who watches many rolls, could work out that something is going on.

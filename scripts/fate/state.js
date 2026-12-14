@@ -1,4 +1,6 @@
 /** Fate settings as one record. Pure. */
+import { isNudged } from "./nudge.js";
+
 export const MODES = ["blessed", "off", "cursed"];
 export const APPLIES_TO = ["all", "d20", "non-d20"];
 export const DEFAULT_STRENGTH = 20;
@@ -34,3 +36,9 @@ export function cleanState(raw) {
 }
 
 export const addToLog = (log, entry) => [...(Array.isArray(log) ? log : []), entry].slice(-LOG_KEEP);
+
+export const REMIND_AFTER = 24 * 60 * 60 * 1000;
+
+/** Whether nudges are in force and the GM was last here (`lastSeen`, unset if never) over a day ago. */
+export const shouldRemind = (state, lastSeen, now) =>
+  state.active && Object.values(state.players).some(isNudged) && !(now - lastSeen < REMIND_AFTER);

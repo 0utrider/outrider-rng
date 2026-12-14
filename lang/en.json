@@ -101,18 +101,12 @@
         }
       },
       "Banner": {
-        "locked": "Fate settings are not on this browser. Import the key from the browser that set them up, or reset Fate. Until then every die rolls as usual.",
+        "locked": "This browser does not have the key to your Fate settings. It arrives by itself when a Gamemaster who has it is connected. If nobody has it, a Gamemaster can start over. Until then every die rolls as usual.",
         "unavailable": "Fate needs a secure connection (HTTPS or localhost). Every die rolls as usual."
       },
       "Key": {
-        "Copy": "Copy key",
-        "Import": "Import key",
+        "StartOver": "Start over",
         "Reset": "Reset Fate",
-        "CopyConfirm": "Anyone with this key can read your Fate settings. Paste it only into another GM browser and keep it private.",
-        "Copied": "Key copied.",
-        "ImportHint": "Paste the key copied from the other browser.",
-        "Imported": "Key imported.",
-        "Wrong": "That key does not open this world's Fate settings.",
         "ResetConfirm": "Everyone is set to Off and a new key is made. The current settings cannot be recovered."
       },
       "ResetField": "Reset to default",
@@ -121,7 +115,11 @@
       "Save": "Save",
       "Saved": "Settings saved.",
       "Outpost": "Outrider's Outpost",
-      "OutpostHint": "More Outrider modules"
+      "OutpostHint": "More Outrider modules",
+      "remind": {
+        "Name": "Remind me about non-default settings",
+        "Hint": "In this browser, a short notice on your first visit in a day."
+      }
     },
     "History": {
       "Title": "Roll history",
@@ -187,6 +185,13 @@
         "Entry": "{time}: {player}, d{faces}: {from} became {to} ({mode} {strength}%)",
         "None": "Fate has changed nothing in this range."
       }
+    },
+    "Reminder": {
+      "Title": "Outrider's RNG",
+      "Text": "Outrider's RNG is using non-default settings. Check that they are still what you want.",
+      "Open": "Open settings",
+      "Never": "Don't remind me",
+      "Later": "Close"
     }
   }
 }
