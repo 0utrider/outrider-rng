@@ -25,7 +25,7 @@ Outrider RNG provides high quality randomness with no external dependencies.
 - Roll history: each player's d20 results over tonight, 30 days or all time
 - Fate: an optional, GM-only nudge toward a blessing or a curse, off by default
 - Works on all modern browsers
-- Foundry VTT v13+, tested on v14 (older installs can stay on the v1.0.x releases)
+- Foundry VTT v14+ (v13 and older installs can stay on the v1.0.x releases)
 
 ## Installation
 
