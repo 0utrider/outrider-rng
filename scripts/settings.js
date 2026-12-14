@@ -1,4 +1,5 @@
 import { DATA_ID, I18N, PACKAGE_ID } from "./constants.js";
+import { HistoryWindow } from "./ui/history-window.js";
 import { SettingsWindow } from "./ui/settings-window.js";
 
 /** Keyed by setting name. None is listed by Foundry itself: the settings window shows them. */
@@ -25,5 +26,13 @@ export function registerSettings() {
     icon: "fa-solid fa-dice-d20",
     type: SettingsWindow,
     restricted: true,
+  });
+  game.settings.registerMenu(PACKAGE_ID, "history", {
+    name: `${I18N}.History.Menu.Name`,
+    label: `${I18N}.History.Menu.Label`,
+    hint: `${I18N}.History.Menu.Hint`,
+    icon: "fa-solid fa-chart-column",
+    type: HistoryWindow,
+    restricted: false,
   });
 }

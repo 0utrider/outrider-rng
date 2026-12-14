@@ -5,6 +5,7 @@ import * as fate from "./fate/store.js";
 import * as history from "./history/index.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
 import { registerSettings } from "./settings.js";
+import { openHistory } from "./ui/history-window.js";
 
 /** The dev build stays out of the way while the stable module is on. */
 const standDown = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
@@ -33,7 +34,7 @@ Hooks.once("ready", () => {
     ui.notifications.error(`${PACKAGE_ID} is not loaded while ${DATA_ID} is active. Disable one of them.`, { permanent: true });
     return;
   }
-  game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate };
+  game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate, openHistory };
   wrapDice();
   history.registerHistory();
 });

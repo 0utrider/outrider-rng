@@ -122,6 +122,71 @@
       "Saved": "Settings saved.",
       "Outpost": "Outrider's Outpost",
       "OutpostHint": "More Outrider modules"
+    },
+    "History": {
+      "Title": "Roll history",
+      "Scope": {
+        "session": "Tonight",
+        "month": "Last 30 days",
+        "all": "All time"
+      },
+      "Blind": "Count private rolls",
+      "BlindHint": "Add the blind, GM and whispered rolls your computer saw. Only you see these.",
+      "NewSession": "New session",
+      "NewSessionHint": "Tonight starts counting from now (it otherwise covers the last 12 hours)",
+      "NewSessionDone": "A new session started: Tonight counts from now.",
+      "ClearAll": "Clear all",
+      "ClearAllHint": "Delete everyone's roll history",
+      "ClearOne": "Clear {name}'s history",
+      "ClearTitle": "Clear roll history",
+      "ClearMineConfirm": "Delete your public roll history? This cannot be undone.",
+      "ClearOneConfirm": "Delete all of {name}'s roll history? This cannot be undone.",
+      "ClearAllConfirm": "Delete everyone's roll history, private rolls included? This cannot be undone.",
+      "ClearFailed": "The roll history could not be cleared.",
+      "Off": "The GM has turned roll history off in this world.",
+      "Empty": {
+        "session": "No d20s rolled tonight yet.",
+        "month": "No d20s rolled in the last 30 days.",
+        "all": "No d20s counted yet. Roll one!"
+      },
+      "Rolled": "D20s rolled",
+      "Twenties": "Natural 20s",
+      "Ones": "Natural 1s",
+      "Luckiest": "Luckiest",
+      "Col": {
+        "Player": "Player",
+        "D20s": "D20s",
+        "Average": "Average",
+        "Twenties": "20s",
+        "Ones": "1s",
+        "Luck": "Luck"
+      },
+      "Luck": {
+        "hot": "Hot",
+        "cursed": "Cursed",
+        "fair": "Fair",
+        "few": "Too few",
+        "fewHint": "Roll at least 10 d20s to be judged"
+      },
+      "ChartHint": "How often each number came up; the dashed line is a fair die",
+      "Run": "Longest run of 15+",
+      "RunValue": "{n} in a row",
+      "Worst": "Latest 1",
+      "Best": "Latest 20",
+      "MomentOn": "{value} on {label}",
+      "MomentPlain": "A natural {value}",
+      "Dicer": "Dicer's Roll stats are on, so nothing new is recorded here.",
+      "Hidden": "Only the GM can see roll history in this world.",
+      "Menu": {
+        "Name": "Roll history",
+        "Label": "Open Roll History",
+        "Hint": "Everyone's d20 luck: tonight, the last 30 days or all time."
+      },
+      "Nudges": {
+        "Title": "Fate changes",
+        "Entry": "{time}: {player}, d{faces}: {from} became {to} ({mode} {strength}%)",
+        "None": "Fate has changed nothing in this range."
+      }
     }
   }
 }
