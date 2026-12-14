@@ -58,6 +58,16 @@ test("a public roll goes to the author's flag, a hidden one to the GM's record",
   assert.equal(statRows([gm.user], "all", { now: NOW, flagScope: "m" }).length, 0);
 });
 
+test("another player's self roll is kept, and a GM's flagged test roll is not", async () => {
+  const gm = setup({ gm: true });
+  gm.recorder.onCreate(message([7], { whisper: ["u1"], isContentVisible: false }), NOW);
+  for (const scope of ["m", "dicer"])
+    gm.recorder.onCreate(message([20], { author: { id: "u1", isGM: true }, flags: { [scope]: { noStats: true } } }), NOW);
+  await gm.recorder.flush();
+  assert.equal(summarize(gm.hidden().u1, "all", { now: NOW }).n, 1);
+  assert.equal(statRows([gm.user], "all", { now: NOW, flagScope: "m" }).length, 0);
+});
+
 test("nothing is recorded while history is off", async () => {
   const off = setup({ enabled: false });
   off.recorder.onCreate(message([12]), NOW);

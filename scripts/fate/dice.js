@@ -43,10 +43,12 @@ async function decide({ userId, faces, count, check }) {
     };
     store.logNudge(entry);
     if (state.notify) {
+      // Only the dice that changed: a pool can be a hundred long.
+      const changed = nudge.from.map((v, i) => i).filter((i) => nudge.from[i] !== nudge.to[i]);
       ui.notifications.info(`${I18N}.Fate.Nudged`, {
         format: {
           player: game.users.get(userId)?.name ?? "?", faces,
-          from: nudge.from.join(", "), to: nudge.to.join(", "),
+          from: changed.map((i) => nudge.from[i]).join(", "), to: changed.map((i) => nudge.to[i]).join(", "),
         },
       });
     }
@@ -54,18 +56,19 @@ async function decide({ userId, faces, count, check }) {
   return values;
 }
 
-async function onQuery(data) {
+/** The server names the asking user; nothing in the request is trusted for that. */
+async function onQuery(data, { user } = {}) {
   if (!game.users.activeGM?.isSelf) return null;
-  const { userId, faces, count, check } = data ?? {};
-  if (!game.users.get(userId) || !Number.isInteger(faces) || faces < 2 || !(count >= 1 && count <= 100)) return null;
-  return decide({ userId, faces, count, check });
+  const { faces, count, check } = data ?? {};
+  if (!user || !Number.isInteger(faces) || faces < 2 || !(count >= 1 && count <= 100)) return null;
+  return decide({ userId: user.id, faces, count, check });
 }
 
 async function ask(request) {
   const gm = game.users.activeGM;
   if (!gm) return null;
   try {
-    return gm.isSelf ? await decide(request) : await gm.query(QUERY, request, { timeout: QUERY_TIMEOUT });
+    return gm.isSelf ? await decide({ ...request, userId: game.user.id }) : await gm.query(QUERY, request, { timeout: QUERY_TIMEOUT });
   } catch {
     return null;
   }
@@ -90,7 +93,7 @@ function checkOf(term) {
   const options = term._root?.options;
   if (term.faces !== 20 || term._root?.constructor?.name !== "CheckRoll") return null;
   for (const context of pending) {
-    if (context.type !== options.type || context.identifier !== options.identifier) continue;
+    if (context.type !== options.type || (context.identifier ?? null) !== (options.identifier ?? null)) continue;
     if (typeof context.dc?.value !== "number") return null;
     return {
       type: options.type,
@@ -119,7 +122,7 @@ async function onRoll(real, options = {}) {
   if (!queue?.length) {
     const extra = options.reroll || options.explode;
     const count = extra ? 1 : Math.max(1, Math.abs(this.number) - this.results.length + 1);
-    queue = await ask({ userId: game.user.id, faces: this.faces, count: Math.min(100, count), check: checkOf(this) });
+    queue = await ask({ faces: this.faces, count: Math.min(100, count), check: checkOf(this) });
     if (!queue) {
       declined.add(this);
       return result;

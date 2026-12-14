@@ -75,7 +75,7 @@ export function createStatsRecorder({
       try {
         if (!message?.isRoll || !isEnabled()) return;
         // only a GM may leave a roll out, so a player cannot hide a bad one
-        if (message.flags?.[flagScope]?.noStats && message.author?.isGM) return;
+        if ((message.flags?.[flagScope]?.noStats || message.flags?.dicer?.noStats) && message.author?.isGM) return;
         const values = d20sOf(message.rolls);
         if (!values.length) return;
         const me = currentUser();
@@ -85,7 +85,7 @@ export function createStatsRecorder({
           if (!authorId || authorId !== me?.id) return;
           own.push(entry);
         } else {
-          if (!authorId || !isActiveGM() || !message.isContentVisible) return;
+          if (!authorId || !isActiveGM()) return;
           hidden.push({ ...entry, userId: authorId });
         }
         if (timer !== null) cancel(timer);
