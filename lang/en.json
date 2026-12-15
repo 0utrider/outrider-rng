@@ -125,15 +125,15 @@
     "History": {
       "Title": "Roll history",
       "Scope": {
-        "session": "Tonight",
+        "session": "Today",
         "month": "Last 30 days",
         "all": "All time"
       },
       "Blind": "Count private rolls",
       "BlindHint": "Add the blind, GM and whispered rolls your computer saw. Only you see these.",
       "NewSession": "New session",
-      "NewSessionHint": "Tonight starts counting from now (it otherwise covers the last 12 hours)",
-      "NewSessionDone": "A new session started: Tonight counts from now.",
+      "NewSessionHint": "Today starts counting from now (it otherwise covers the last 12 hours)",
+      "NewSessionDone": "A new session started: Today counts from now.",
       "ClearAll": "Clear all",
       "ClearAllHint": "Delete everyone's roll history",
       "ClearOne": "Clear {name}'s history",
@@ -144,7 +144,7 @@
       "ClearFailed": "The roll history could not be cleared.",
       "Off": "The GM has turned roll history off in this world.",
       "Empty": {
-        "session": "No d20s rolled tonight yet.",
+        "session": "No d20s rolled today yet.",
         "month": "No d20s rolled in the last 30 days.",
         "all": "No d20s counted yet. Roll one!"
       },
@@ -179,7 +179,7 @@
       "Menu": {
         "Name": "Roll history",
         "Label": "Open Roll History",
-        "Hint": "d20 luck: tonight, the last 30 days or all time."
+        "Hint": "d20 luck: today, the last 30 days or all time."
       },
       "Nudges": {
         "Title": "Fate changes",

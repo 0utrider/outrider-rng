@@ -7,7 +7,7 @@
  */
 import { HIGH, RECENT_KEEP, dayKey, readStats } from './stats.js';
 
-/** "Tonight" never reaches back further than this, even without a GM's New session. */
+/** "Today" never reaches back further than this, even without a GM's New session. */
 export const SESSION_MAX_MS = 12 * 60 * 60 * 1000;
 /** Fewer d20s than this and a player's luck is not judged. */
 export const LUCK_MIN = 10;
@@ -33,7 +33,7 @@ export function mergeStats(a, b) {
   return x;
 }
 
-/** When "Tonight" starts: the GM's New session, or SESSION_MAX_MS ago, whichever is later. */
+/** When "Today" starts: the GM's New session, or SESSION_MAX_MS ago, whichever is later. */
 export const sessionFrom = (now, sessionStart) =>
   Math.max(now - SESSION_MAX_MS, Number(sessionStart) || 0);
 

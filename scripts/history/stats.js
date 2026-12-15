@@ -6,7 +6,7 @@
  * globals. A record is
  *   { v: 1, days: { 'YYYY-MM-DD': { c: [20 counts], run, hi, lo } }, recent: [[ts, value, label?]], streak }
  * `days` holds every d20 ever counted, one bucket per local day, so a record stays a few KB however
- * long a campaign runs. `recent` keeps the latest RECENT_KEEP values in order, for "Tonight". `run`
+ * long a campaign runs. `recent` keeps the latest RECENT_KEEP values in order, for "Today". `run`
  * is the day's longest run of 15+ and `streak` the run still going; `hi` / `lo` name the day's latest
  * natural 20 and 1 ("1 on Fortitude save"). Only a 20 or a 1 carries a label in `recent`.
  */

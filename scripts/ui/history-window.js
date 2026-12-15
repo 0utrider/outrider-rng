@@ -2,11 +2,11 @@
 // Adapted from Dicer by Roi Horowitz (https://github.com/roileaf/dicer), GPL v3.
 
 /**
- * Each player's d20 luck over Tonight, the last 30 days or all time, with the spread of the picked
+ * Each player's d20 luck over Today, the last 30 days or all time, with the spread of the picked
  * player's d20s against a fair die, their longest run of 15+ and latest 20 and 1. A player sees only
  * their own record, or nothing if the GM keeps history to themselves. The GM sees everyone's, can add
  * the blind and private rolls their own client kept, and list what Fate changed. A player clears their
- * own record; the GM clears anyone's, all, or starts a new session (Tonight then counts from now).
+ * own record; the GM clears anyone's, all, or starts a new session (Today then counts from now).
  */
 import { DATA_ID, I18N, PACKAGE_ID } from "../constants.js";
 import * as history from "../history/index.js";
