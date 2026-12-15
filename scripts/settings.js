@@ -1,5 +1,5 @@
 import { DATA_ID, I18N, PACKAGE_ID } from "./constants.js";
-import { HistoryWindow } from "./ui/history-window.js";
+import { openHistory } from "./ui/history-window.js";
 import { SettingsWindow } from "./ui/settings-window.js";
 
 /** Keyed by setting name. None is listed by Foundry itself: the settings window shows them. */
@@ -18,6 +18,14 @@ const SETTINGS = {
   nudges: { scope: "client", type: Object, default: {} },
 };
 
+/** A menu entry opens whichever history window applies, so it draws none of its own. */
+class HistoryMenu extends foundry.applications.api.ApplicationV2 {
+  async render() {
+    await openHistory();
+    return this;
+  }
+}
+
 export function registerSettings() {
   for (const [key, data] of Object.entries(SETTINGS)) game.settings.register(DATA_ID, key, { ...data, config: false });
   // Under the installed id, so Foundry lists it under the module's name in a dev build too.
@@ -34,7 +42,7 @@ export function registerSettings() {
     label: `${I18N}.History.Menu.Label`,
     hint: `${I18N}.History.Menu.Hint`,
     icon: "fa-solid fa-chart-column",
-    type: HistoryWindow,
+    type: HistoryMenu,
     restricted: false,
   });
 }

@@ -7,6 +7,7 @@
  * their own record, or nothing if the GM keeps history to themselves. The GM sees everyone's, can add
  * the blind and private rolls their own client kept, and list what Fate changed. A player clears their
  * own record; the GM clears anyone's, all, or starts a new session (Today then counts from now).
+ * While Dicer's Roll stats are on, only a GM with Fate on gets this window; everyone else gets Dicer's.
  */
 import { DATA_ID, I18N, PACKAGE_ID } from "../constants.js";
 import * as history from "../history/index.js";
@@ -223,7 +224,7 @@ function build(state) {
   const rows = history.rows(state.scope, { blind: canBlind && state.blind });
   const kids = [toolbar(state, { canBlind })];
   // Nothing new is counted, but what was kept stays readable.
-  if (status !== "ok") kids.push(h("p", { class: "om-rng-stats-notice", text: loc(status === "off" ? "Off" : "Dicer") }));
+  if (status !== "ok") kids.push(h("p", { class: "om-rng-stats-notice", text: loc("Off") }));
 
   if (!rows.length) kids.push(h("p", { class: "om-rng-stats-empty", text: loc(`Empty.${state.scope}`) }));
   else {
@@ -292,7 +293,7 @@ export class HistoryWindow extends ApplicationV2 {
     };
     // Block bodies: a listener that returns false can stop the others.
     const onSetting = (s) => {
-      if (s?.key?.startsWith(`${DATA_ID}.history`) || s?.key === "dicer.rollStats") soon();
+      if (s?.key?.startsWith(`${DATA_ID}.history`)) soon();
     };
     const on = (name, fn) => this.#hooks.push([name, Hooks.on(name, fn)]);
     on("updateUser", (_user, changes) => {
@@ -366,8 +367,10 @@ export class HistoryWindow extends ApplicationV2 {
 
 let app = null;
 
-/** Opens the window, or brings it forward. */
-export function openHistory() {
+/** Opens roll history, ours or Dicer's, or brings it forward. */
+export async function openHistory() {
+  const Dicer = await history.dicerWindow();
+  if (Dicer) return new Dicer().render(true);
   if (!app?.rendered) app = new HistoryWindow();
   return app.render({ force: true });
 }

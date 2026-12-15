@@ -2,7 +2,7 @@
   "id": "outrider-rng",
   "title": "Outrider's RNG",
   "description": "<p>Enhanced RNG: Cryptographically secure dice rolling in Foundry. Optional GM-only luck nudge settings for blessings/curses.</p><p>Part of the Outrider's Outpost collection: <a href=\"https://0utrider.github.io/outpost/\">0utrider.github.io/outpost</a></p>",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "GPL-3.0-or-later",
   "compatibility": {
     "minimum": "14",

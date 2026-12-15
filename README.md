@@ -66,8 +66,8 @@ chat rolls and shows the spread against a fair die, natural 20s and 1s, and stre
 - Players see only their own history. The GM sees everyone's, and can keep the window to GMs only.
 - Blind, GM and whispered rolls are kept in the GM's browser, and only the GM sees them.
 - Players can clear their own record. The GM can clear anyone's and start a new session.
-- If [Dicer](https://github.com/roileaf/dicer)'s Roll stats are on, nothing is counted twice: this
-  module stops recording.
+- If [Dicer](https://github.com/roileaf/dicer)'s Roll stats are on, the button and the macro open
+  Dicer's window. A GM with Fate on gets this module's window instead.
 
 The GM can switch history off under **Open Settings**.
 

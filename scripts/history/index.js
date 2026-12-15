@@ -9,20 +9,29 @@ const set = (key, value) => game.settings.set(DATA_ID, key, value);
 const hidden = () => get("historyHidden")?.[game.world.id] ?? {};
 const setHidden = (value) => set("historyHidden", { ...get("historyHidden"), [game.world.id]: value });
 
-/** Dicer counting rolls itself: ours stands down so nothing is counted twice. */
+/** Dicer counting rolls itself: its window is the one to open. Ours keeps recording, for Fate. */
 export function dicerCounting() {
   return !!game.modules.get("dicer")?.active
     && game.settings.settings.has("dicer.rollStats")
     && game.settings.get("dicer", "rollStats") !== false;
 }
 
-const isEnabled = () => get("historyEnabled") && !dicerCounting();
+const isEnabled = () => get("historyEnabled");
+
+/**
+ * Dicer's Roll stats window class, or null to open ours. Ours is for when Dicer is not counting,
+ * and for a GM with Fate on, who needs to see what it changed.
+ */
+export async function dicerWindow() {
+  if (!dicerCounting()) return null;
+  if (game.user.isGM && get("historyEnabled") && (await store.load()).state?.active) return null;
+  return game.settings.menus.get("dicer.rollStatsWindow")?.type ?? null;
+}
 
 export const canView = () => game.user.isGM || get("historyVisibility") === "all";
 
-/** "off" | "dicer" | "hidden" | "ok" */
+/** "off" | "hidden" | "ok" */
 export function status() {
-  if (dicerCounting()) return "dicer";
   if (!get("historyEnabled")) return "off";
   return canView() ? "ok" : "hidden";
 }
