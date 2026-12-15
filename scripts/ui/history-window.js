@@ -46,7 +46,7 @@ const metric = (label, value) =>
   h("div", { class: "om-rng-stats-metric" }, [h("span", { text: label }), h("strong", { text: String(value) })]);
 
 const moment = (value, label) =>
-  label === null ? "—" : label ? fmt("MomentOn", { value, label }) : fmt("MomentPlain", { value });
+  label === null ? "-" : label ? fmt("MomentOn", { value, label }) : fmt("MomentPlain", { value });
 
 function luckPill(sum) {
   const luck = luckOf(sum);
@@ -167,7 +167,7 @@ function table(rows, selected) {
 
 function detail({ user, sum }) {
   const facts = [
-    [loc("Run"), sum.run ? fmt("RunValue", { n: sum.run }) : "—"],
+    [loc("Run"), sum.run ? fmt("RunValue", { n: sum.run }) : "-"],
     [loc("Worst"), moment(1, sum.worst)],
     [loc("Best"), moment(20, sum.best)],
   ].map(([label, value]) => h("div", {}, [h("span", { text: label }), h("div", { text: value })]));
@@ -234,7 +234,7 @@ function build(state) {
         metric(loc("Rolled"), total(rows)),
         metric(loc("Twenties"), sum("twenties")),
         metric(loc("Ones"), sum("ones")),
-        ...(isGM ? [metric(loc("Luckiest"), luckiest(rows)?.user.name ?? "—")] : []),
+        ...(isGM ? [metric(loc("Luckiest"), luckiest(rows)?.user.name ?? "-")] : []),
       ]),
       table(rows, selected),
       detail(selected),
