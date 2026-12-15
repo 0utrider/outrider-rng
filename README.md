@@ -13,7 +13,7 @@ Foundry Package: https://foundryvtt.com/packages/outrider-rng
 
 ## Why?
 
-Foundry uses MT19937, a deterministic PRNG that can produce visible dice roll streaks or clusters.
+Foundry uses Mersenne Twister (MT) by default, which can create predictable results due to a static RNG seed on load. WebCrypto cannot be predicted, as its randomness comes from the operating system, which keeps refreshing it. Fair dice can still make roll streaks.
 
 Outrider RNG provides high quality randomness with no external dependencies.
 
