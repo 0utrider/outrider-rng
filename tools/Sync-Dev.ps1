@@ -43,7 +43,7 @@ if ($Build -le 0) {
 
 # Mirror runtime files. robocopy exit codes below 8 mean success.
 $null = New-Item -ItemType Directory -Force $dest
-$excludeDirs  = '.git', '.claude', 'src', 'docs', 'tools', 'node_modules', 'packs'
+$excludeDirs  = '.git', '.claude', 'src', 'docs', 'tools', 'node_modules', 'media', 'packs'
 $excludeFiles = '.*', '*.zip', 'module.json'
 robocopy $repo $dest /MIR /NJH /NJS /NP /NDL /NFL /XD @excludeDirs /XF @excludeFiles | Out-Host
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
