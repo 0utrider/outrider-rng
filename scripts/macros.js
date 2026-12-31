@@ -25,11 +25,18 @@ export function macrosNeedSync() {
   return pack.index.some((entry) => !have.has(entry._id) || adrift(have.get(entry._id)));
 }
 
+// The queue inside the shared library, which it does not export. Outside it, two modules can make the shared folder at once.
+const QUEUE = Symbol.for("outrider-mods.queue");
+
 /**
  * Creates or updates a world copy of each macro in the pack. Name, image and command follow the
  * pack. Ownership is set when the copy is made and left to the GM after that.
  */
-export async function syncMacros() {
+export function syncMacros() {
+  return (globalThis[QUEUE] = (globalThis[QUEUE] ?? Promise.resolve()).catch(() => {}).then(sync));
+}
+
+async function sync() {
   const pack = ourPack();
   if (!pack) return;
   const folder = await getOrCreateModuleFolder("Macro", { id: FOLDER_ID, name: "RNG" });
