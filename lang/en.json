@@ -5,14 +5,6 @@
       "Nudged": "Fate: {player}, d{faces}: {from} became {to}."
     },
     "Window": {
-      "Title": "Outrider's RNG",
-      "Menu": {
-        "Name": "Outrider's RNG",
-        "Label": "Open Settings",
-        "Hint": "Roll history and Fate."
-      },
-      "Search": "Search settings",
-      "Note": "Only GMs see this window. Changes apply when you save.",
       "Tab": {
         "general": "General",
         "fate": "Fate"
@@ -102,25 +94,50 @@
       },
       "Banner": {
         "locked": "This browser does not have the key to your Fate settings. It arrives by itself when a Gamemaster who has it is connected. If nobody has it, a Gamemaster can start over. Until then every die rolls as usual.",
-        "unavailable": "Fate needs a secure connection (HTTPS or localhost). Every die rolls as usual."
+        "unavailable": "Fate needs a secure connection (HTTPS or localhost). Every die rolls as usual.",
+        "Title": "Fate settings cannot be opened here."
       },
       "Key": {
         "StartOver": "Start over",
         "Reset": "Reset Fate",
         "ResetConfirm": "Everyone is set to Off and a new key is made. The current settings cannot be recovered."
       },
-      "ResetField": "Reset to default",
-      "ResetAll": "Reset Defaults",
-      "ResetAllHint": "Sets every field to its default. Nothing is stored until you save.",
-      "Save": "Save",
-      "Saved": "Settings saved.",
-      "Outpost": "Outrider's Outpost",
-      "OutpostHint": "More Outrider modules",
       "HistoryHint": "Open the roll history window",
       "remind": {
         "Name": "Remind me about non-default settings",
         "Hint": "In this browser, a short notice on your first visit in a day."
-      }
+      },
+      "tags": {
+        "Name": "Tag their rolls in chat",
+        "Hint": "Marks every roll by a blessed or cursed user. A GM can hover over a tag to see the strength.",
+        "Warning": "Everyone: players can then see who is blessed or cursed. Tags already shown to them stay on those messages.",
+        "off": "None",
+        "gm": "GM only",
+        "all": "Everyone"
+      },
+      "title-blessed": {
+        "Name": "Title for Blessed",
+        "Hint": "Up to {max} characters. Empty uses the usual word."
+      },
+      "title-cursed": {
+        "Name": "Title for Cursed",
+        "Hint": "Up to {max} characters. Empty uses the usual word."
+      },
+      "Tags": {
+        "Title": "Tags"
+      },
+      "open": {
+        "Name": "Fate",
+        "Hint": "Opens on a page of its own. The page is not in the menu or the search until you open it here, and it goes away when the panel closes.",
+        "Button": "Open Fate"
+      },
+      "reset": {
+        "Name": "Reset Fate"
+      },
+      "startOver": {
+        "Name": "Start over"
+      },
+      "Strength": "Strength"
     },
     "History": {
       "Title": "Roll history",
@@ -192,6 +209,11 @@
       "Open": "Open settings",
       "Never": "Don't remind me",
       "Later": "Close"
+    },
+    "Tag": {
+      "blessed": "Blessed",
+      "cursed": "Cursed",
+      "Strength": "Fate strength: {strength}%"
     }
   }
 }

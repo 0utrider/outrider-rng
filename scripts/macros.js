@@ -1,12 +1,12 @@
 /**
  * The module's macros as world documents in Outrider's Mods / RNG, so they are in the Macros tab
- * without opening the compendium. Players get Observer. The shared library fills one flat folder;
- * this module is trying a folder of its own.
+ * without opening the compendium. Players get Observer. The shared library makes the folder; the sync
+ * is our own, for the image paths and the sort order.
  */
 import { DATA_ID, PACKAGE_ID } from "./constants.js";
-import { BRAND_COLOR, getOrCreateSharedRoot, SHARED_MODS_FOLDER_IDS } from "./lib/outrider-mods.js";
+import { getOrCreateModuleFolder, SHARED_MODS_FOLDER_IDS } from "./lib/outrider-mods.js";
 
-const FOLDER_ID = "outridersModsRNG";
+export const FOLDER_ID = "outridersModsRNG";
 
 const ourPack = () => game.packs.find((p) => p.metadata.packageName === PACKAGE_ID && p.metadata.type === "Macro");
 const sourceOf = (macro) => macro.flags[DATA_ID]?.syncedFrom;
@@ -25,18 +25,6 @@ export function macrosNeedSync() {
   return pack.index.some((entry) => !have.has(entry._id) || adrift(have.get(entry._id)));
 }
 
-async function ownFolder() {
-  const root = await getOrCreateSharedRoot("Macro");
-  const folder = game.folders.get(FOLDER_ID);
-  if (!folder) {
-    await Folder.implementation.create(
-      { _id: FOLDER_ID, name: "RNG", type: "Macro", folder: root, color: BRAND_COLOR, sorting: "a" },
-      { keepId: true },
-    );
-  } else if (!folder.folder) await folder.update({ folder: root });
-  return FOLDER_ID;
-}
-
 /**
  * Creates or updates a world copy of each macro in the pack. Name, image and command follow the
  * pack. Ownership is set when the copy is made and left to the GM after that.
@@ -44,7 +32,7 @@ async function ownFolder() {
 export async function syncMacros() {
   const pack = ourPack();
   if (!pack) return;
-  const folder = await ownFolder();
+  const folder = await getOrCreateModuleFolder("Macro", { id: FOLDER_ID, name: "RNG" });
   const have = copies();
   for (const source of await pack.getDocuments()) {
     // The pack names the module's own files by the release id; point them at this install.

@@ -69,12 +69,19 @@ chat rolls and shows the spread against a fair die, natural 20s and 1s, and stre
 - If [Dicer](https://github.com/roileaf/dicer)'s Roll stats are on, the button and the macro open
   Dicer's window. A GM with Fate on gets this module's window instead.
 
-The GM can switch history off under **Open Settings**.
+The GM can switch history off in the settings.
+
+## Settings
+
+The settings (GM only) are in the panel of [Outrider's Outpost](https://github.com/0utrider/outpost), a
+separate free module: **Configure Settings → Outrider's RNG → Open Settings Panel**. Without Outpost this
+module keeps working on the settings it has, but they cannot be changed. The GM sees where to get it.
 
 ## Fate
 
 Fate lets the GM tilt the dice a little for one player, for the good of the game. It is off until a GM
-turns it on, and only the GM can see who it applies to.
+turns it on, and only the GM can see who it applies to, unless the GM chooses to show it. Open it with
+**Open Fate** in the settings.
 
 Please use it with care. Players trust that the dice are honest, and the goal is a good time for
 everyone, not steering outcomes.
@@ -84,11 +91,15 @@ everyone, not steering outcomes.
   strength says. The natural plus the modifier still adds up to the total shown.
 - Other dice: the lowest quarter (Blessed) or highest quarter (Cursed) is sometimes rolled once more.
   This is much gentler.
-- Nothing is posted to chat. Dice typed in or rolled by hand are left alone.
+- Dice typed in or rolled by hand are left alone.
+- Rolls by a blessed or cursed user can carry a tag in chat: none (the default), for GMs only, or for
+  everyone. The GM can give each tag a title of up to 24 characters.
 
 What players can and cannot see:
 
 - The settings are stored encrypted in the world. The key stays in Gamemaster browsers.
+- With tags for GMs only, nothing about them leaves the GM's browser. With tags for everyone, players see who
+  is blessed or cursed, but not how strongly.
 - Fate needs HTTPS or localhost, and an active GM. Without them, or without the key, dice roll as usual.
 - A second Gamemaster's browser gets the key by itself while one that has it is connected. If none has it,
   **Start over** makes a new key and turns everyone off.

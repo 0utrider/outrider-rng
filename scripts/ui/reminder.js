@@ -1,15 +1,15 @@
 /**
  * Once a day at most, tells a GM who holds the key that nudges are still set. The wording gives
- * nothing away on a shared screen, and the settings window opens on its General tab.
+ * nothing away on a shared screen, and the settings open on their General page.
  */
 import { DATA_ID, I18N } from "../constants.js";
 import { shouldRemind } from "../fate/state.js";
 import * as fate from "../fate/store.js";
-import { SettingsWindow } from "./settings-window.js";
 
 const t = (key) => game.i18n.localize(`${I18N}.Reminder.${key}`);
 
-export async function remindGM() {
+/** `openSettings` is what the Outpost bridge returned. */
+export async function remindGM(openSettings) {
   if (!game.user.isGM) return;
   const { status, state } = await fate.load();
   if (status !== "ok") return;
@@ -32,6 +32,6 @@ export async function remindGM() {
     ],
     rejectClose: false,
   });
-  if (choice === "open") new SettingsWindow().render({ force: true });
+  if (choice === "open") openSettings("general");
   if (choice === "never") await game.settings.set(DATA_ID, "remind", false);
 }

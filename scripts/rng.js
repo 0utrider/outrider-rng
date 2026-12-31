@@ -4,14 +4,27 @@ import { checkKey, registerFate, wrapDice } from "./fate/dice.js";
 import { recoverKey } from "./fate/handover.js";
 import * as fate from "./fate/store.js";
 import * as history from "./history/index.js";
+import { connectOutpost } from "./lib/outpost-bridge.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
 import { macrosNeedSync, syncMacros } from "./macros.js";
 import { registerSettings } from "./settings.js";
+import { declaration, watchPanel } from "./settings-declaration.js";
 import { openHistory } from "./ui/history-window.js";
 import { remindGM } from "./ui/reminder.js";
+import { registerTags } from "./ui/tags.js";
 
 /** The dev build stays out of the way while the stable module is on. */
 const standDown = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
+
+const openSettings = connectOutpost({
+  declaration: () => (standDown() ? null : declaration()),
+  packageId: PACKAGE_ID,
+  name: "Outrider's RNG",
+  icon: "fa-solid fa-dice-d20",
+  gmOnly: true,
+  menuKey: "settings",
+});
+watchPanel(openSettings);
 
 Hooks.once("init", () => {
   if (standDown()) return;
@@ -25,6 +38,7 @@ Hooks.once("init", () => {
 
   registerSettings();
   registerFate();
+  registerTags();
 });
 
 /** The pack goes directly in "Outrider's Mods", the macros in "Outrider's Mods / RNG". */
@@ -38,10 +52,10 @@ Hooks.once("ready", () => {
     ui.notifications.error(`${PACKAGE_ID} is not loaded while ${DATA_ID} is active. Disable one of them.`, { permanent: true });
     return;
   }
-  game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate, openHistory };
+  game.modules.get(PACKAGE_ID).api = { syncWorldContent, history, fate, openHistory, openSettings };
   wrapDice();
   history.registerHistory();
-  checkKey().then(remindGM);
+  checkKey().then(() => remindGM(openSettings));
 
   // Another GM may arrive with the key. Give their world a moment to load.
   Hooks.on("userConnected", (user, connected) => {
